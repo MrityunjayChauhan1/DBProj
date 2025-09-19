@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Form</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px;
+      background: linear-gradient(45deg, #f12711, #f5af19);
+         text-align: center;
+    }
+    input {
+            height: 25px; 
+            width: 150px;   
+      margin: 5px; padding: 5px;
+      border-radius: 8px;
+      background-color: #e1dfdf;
+      color: #18c7a4;
+        
+    }
+    button { padding: 6px 12px; margin: 5px; cursor: pointer; }
+    .main{
+      height: 500px;
+      width: 500px;
+ background: linear-gradient(45deg, #ff6ec4, #7873f5);
+
+      border-radius: 50px;
+      text-align: center;
+       padding-top: 20px; 
+       margin-left: 150px;
+       
+    }
+    button{
+    background: linear-gradient(90deg, #8e2de2, #4a00e0);
+    border-radius: 5px;
+   transition: all 0.3s ease;
+    }
+    button:hover{
+      box-shadow:0 0 15px #00c6ff, 0 0 30px #0072ff ;
+    }
+  </style>
+</head>
+<body>
+  <h1>👥 User Form</h1>
+     <div class="main">
+  <i style="color: rgb(73, 64, 241);">Enter Your Name:</i> <br> <input id="name" placeholder="Name"><br>
+  <i style="color: rgb(73,64,241);">Enter Your Email:</i> <br><input id="email" placeholder="Email"><br>
+ <i style="color: rgb(73, 64, 241);"> Enter Your Age: <br></i> <input id="age" type="number" placeholder="Age"><br>
+  <i style="color: rgb(73, 64, 241);">Enter Your Addres:</i> <br><input id="address" placeholder="Address"><br>
+  <button onclick="addUser()">Add User</button>
+     </div>
+  <h2>📋 All Users</h2>
+  <ul id="userList"></ul>
+
+  <script>
+    async function addUser() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const age = document.getElementById("age").value;
+      const address = document.getElementById("address").value;
+    
+      await fetch("http://localhost:5000/users", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, age: Number(age), address })
+      });
+
+      loadUsers();
+    }
+
+    async function loadUsers() {
+      const res = await fetch("http://localhost:5000/users");
+      const users = await res.json();
+      const list = document.getElementById("userList");
+      list.innerHTML = users
+        .map(u => `<li>${u.name} - ${u.email} - ${u.age} - ${u.address}</li>`)
+        .join("");
+    }
+
+    loadUsers(); // Load on page start
+  </script>
+</body>
+</html>
